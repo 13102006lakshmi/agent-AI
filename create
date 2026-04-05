@@ -1,0 +1,14 @@
+import os
+from agno.agent import Agent
+from agno.model.openai import OpenAIChat
+from agno.tools.yfinance import YFinanceTools
+from dotenv import load_dotenv
+
+# Load API key and define the Agent
+load_dotenv()
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[YFinanceTools(stock_price=True, analyst_recommendations=True)],
+    show_tool_calls=True,
+    markdown=True,
+)
